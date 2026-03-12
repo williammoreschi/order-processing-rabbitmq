@@ -44,3 +44,6 @@ RUN chmod +x /entrypoint.sh
 
 # Porta exposta
 EXPOSE 80
+
+# Inicialização
+CMD ["/entrypoint.sh"]
