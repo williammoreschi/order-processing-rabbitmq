@@ -1,0 +1,12 @@
+{
+  "name": "order-worker",
+  "version": "1.0.0",
+  "description": "Node worker consuming RabbitMQ messages",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

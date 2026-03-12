@@ -1,0 +1,76 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    restart: unless-stopped
+    ports:
+      - "${MQ_PORT_H}:${MQ_PORT_C}"
+      - "${MQ_PORT_WEB_H}:${MQ_PORT_WEB_C}"
+    environment:
+      RABBITMQ_DEFAULT_USER: ${MQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${MQ_PASS}
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - app-network
+
+  mysql:
+    image: mysql:8
+    container_name: mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+    ports:
+      - "${MYSQL_PORT_H}:${MYSQL_PORT_C}"
+    volumes:
+      - ${MYSQL_VOLUME}:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - app-network
+
+  php:
+    build:
+      context: ${PHP_CONTEXT}
+    container_name: ci_app
+    ports:
+      - "${PHP_PORT_H}:${PHP_PORT_C}"
+    volumes:
+      - ${PHP_VOLUME}:/var/www/html
+    depends_on:
+      mysql:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - app-network
+
+  node-worker:
+    build:
+      context: ${NODE_CONTEXT}
+    # container_name: node_worker
+    command: npm run dev
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      mysql:
+        condition: service_healthy
+    volumes:
+      - ${NODE_VOLUME}:/usr/src/app
+      - /usr/src/app/node_modules
+    networks:
+      - app-network
+      
+
+networks:
+  app-network:
+
+volumes:
+  mysql_data:

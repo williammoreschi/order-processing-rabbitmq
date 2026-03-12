@@ -1,0 +1,9 @@
+# node
+order-worker/node_modules/
+
+# mysql volume
+mysql_data/*
+!mysql_data/.gitkeep
+
+# env
+.env
