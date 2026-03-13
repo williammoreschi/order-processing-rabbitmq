@@ -7,5 +7,5 @@ use CodeIgniter\Router\RouteCollection;
  */
 $routes->get('/', 'Home::index');
 $routes->post('orders', 'Orders::create');
-$routes->get('orders', 'Orders::list');
-$routes->get('orders/(:segment)', 'Orders::get/$1');
+$routes->get('orders', 'OrdersPage::index');
+$routes->get('orders/list', 'OrdersPage::list');

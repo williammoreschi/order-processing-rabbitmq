@@ -18,6 +18,8 @@ for i in {1..20}; do
   -d '{}' > /dev/null
 
   echo "Pedido $i enviado"
+
+  sleep 0.2
 done
 
 echo "✅ Teste finalizado"

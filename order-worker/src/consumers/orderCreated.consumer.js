@@ -46,6 +46,18 @@ async function consumeOrder(channel) {
 
         metrics.processed++;
 
+        // publica evento
+        channel.publish(
+          "order.events",
+          "",
+          Buffer.from(
+            JSON.stringify({
+              type: "order_processed",
+              orderId: order.id,
+            }),
+          ),
+        );
+
         channel.ack(msg);
 
         console.log(

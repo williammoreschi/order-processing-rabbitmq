@@ -67,7 +67,20 @@ services:
       - /usr/src/app/node_modules
     networks:
       - app-network
-      
+
+  realtime-server:
+    build:
+      context: ${REALTIME_CONTEXT}
+    container_name: realtime_server
+    ports:
+      - "${REALTIME_PORT_H}:${REALTIME_PORT_C}"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      mysql:
+        condition: service_healthy
+    networks:
+      - app-network
 
 networks:
   app-network:

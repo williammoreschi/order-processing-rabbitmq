@@ -34,9 +34,9 @@ async function processOrder(order) {
 
       await new Promise((r) => setTimeout(r, 2000));
 
-      if (Math.random() < 0.3) {
-        throw new Error("Falha no pagamento");
-      }
+      //if (Math.random() < 0.1) {
+      //  throw new Error("Falha no pagamento");
+      //}
 
       await updateOrderStatus(order.id, "finished");
 
